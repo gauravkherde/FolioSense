@@ -1,0 +1,126 @@
+[
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_compare.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_compare.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_item_upload_history.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/item_upload_history.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_item_insight.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/item_insight.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_fragment_analytics.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/fragment_analytics.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_lock.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_lock.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_dashboard.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_dashboard.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_analytics.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_analytics.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/color_nav_item_color.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/color/nav_item_color.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_item_comparison_diff.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/item_comparison_diff.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_warning.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_warning.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_history.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_history.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_email.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_email.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_check.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_check.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_upload.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_upload.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/menu_menu_main.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/menu/menu_main.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_delete.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_delete.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_activity_main.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_fragment_upload.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/fragment_upload.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_fragment_dashboard.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/fragment_dashboard.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_fragment_history.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/fragment_history.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_fragment_comparison.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/fragment_comparison.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_activity_auth.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/activity_auth.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/navigation_nav_graph.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/navigation/nav_graph.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/menu_bottom_nav_menu.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/menu/bottom_nav_menu.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_lightbulb.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_lightbulb.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_item_stock.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/item_stock.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/drawable_ic_splash_logo.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/drawable/ic_splash_logo.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_item_mf.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/item_mf.xml"
+    },
+    {
+        "merged": "com.portfoliocompass.app-debug-4:/layout_fragment_insights.xml.flat",
+        "source": "com.portfoliocompass.app-main-6:/layout/fragment_insights.xml"
+    }
+]

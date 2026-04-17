@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="ADVANCED ANALYTICS" android:textSize="12sp"
+            android:textColor="@color/on_surface_variant" android:textStyle="bold"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Metrics grid -->
+        <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:columnCount="2" android:rowCount="3" android:layout_marginBottom="12dp">
+
+            <com.google.android.material.card.MaterialCardView
+                app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/surface"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_margin="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="XIRR" android:textSize="10sp" android:textColor="@color/on_surface_variant"/>
+                    <TextView android:id="@+id/tvXirr" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="N/A"
+                        android:textSize="22sp" android:textStyle="bold" android:textColor="@color/primary"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/surface"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_margin="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="CAGR" android:textSize="10sp" android:textColor="@color/on_surface_variant"/>
+                    <TextView android:id="@+id/tvCagr" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0%"
+                        android:textSize="22sp" android:textStyle="bold" android:textColor="@color/chart_blue"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/surface"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_margin="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="VOLATILITY" android:textSize="10sp" android:textColor="@color/on_surface_variant"/>
+                    <TextView android:id="@+id/tvVolatility" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0%"
+                        android:textSize="22sp" android:textStyle="bold" android:textColor="@color/signal_hold"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/surface"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_margin="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="MAX DRAWDOWN" android:textSize="10sp" android:textColor="@color/on_surface_variant"/>
+                    <TextView android:id="@+id/tvMaxDrawdown" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0%"
+                        android:textSize="22sp" android:textStyle="bold" android:textColor="@color/loss_color"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/surface"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_margin="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="SHARPE RATIO" android:textSize="10sp" android:textColor="@color/on_surface_variant"/>
+                    <TextView android:id="@+id/tvSharpe" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0"
+                        android:textSize="22sp" android:textStyle="bold" android:textColor="@color/primary"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </GridLayout>
+
+        <!-- Alpha vs benchmark -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp" app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/surface" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="ALPHA vs NIFTY 50"
+                        android:textSize="11sp" android:textColor="@color/on_surface_variant"/>
+                    <TextView android:id="@+id/tvAlpha" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0%" android:textSize="16sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginTop="12dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:id="@+id/tvPortReturn" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0%"
+                            android:textSize="18sp" android:textStyle="bold" android:textColor="@color/primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Your Portfolio" android:textSize="10sp" android:textColor="@color/on_surface_variant"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:id="@+id/tvNifty5y" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="12.8%"
+                            android:textSize="18sp" android:textStyle="bold" android:textColor="@color/chart_blue"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="NIFTY 5Y" android:textSize="10sp" android:textColor="@color/on_surface_variant"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:id="@+id/tvNifty10y" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="11.2%"
+                            android:textSize="18sp" android:textStyle="bold" android:textColor="@color/on_surface_variant"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="NIFTY 10Y" android:textSize="10sp" android:textColor="@color/on_surface_variant"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- NIFTY 50 Bar Chart -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp" app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/surface" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="NIFTY 50 ANNUAL RETURNS" android:textSize="11sp"
+                    android:textColor="@color/on_surface_variant" android:textStyle="bold"/>
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/barChartNifty"
+                    android:layout_width="match_parent" android:layout_height="220dp"
+                    android:layout_marginTop="8dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Radar chart -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp" app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/surface" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="PORTFOLIO HEALTH RADAR" android:textSize="11sp"
+                    android:textColor="@color/on_surface_variant" android:textStyle="bold"/>
+                <com.github.mikephil.charting.charts.RadarChart
+                    android:id="@+id/radarChart"
+                    android:layout_width="match_parent" android:layout_height="260dp"
+                    android:layout_marginTop="8dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

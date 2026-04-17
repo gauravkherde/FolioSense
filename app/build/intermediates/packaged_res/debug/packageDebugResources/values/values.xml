@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0F172A</color>
+    <color name="chart_blue">#60A5FA</color>
+    <color name="chart_green">#34D399</color>
+    <color name="gain_bg">#0D2B1D</color>
+    <color name="gain_color">#10B981</color>
+    <color name="insight_risk_bg">#2D1010</color>
+    <color name="insight_risk_text">#EF4444</color>
+    <color name="insight_strength_bg">#0D2B1D</color>
+    <color name="insight_strength_text">#10B981</color>
+    <color name="insight_suggest_bg">#1A1A0D</color>
+    <color name="insight_suggest_text">#F59E0B</color>
+    <color name="loss_bg">#2D1010</color>
+    <color name="loss_color">#EF4444</color>
+    <color name="on_surface">#E2E8F0</color>
+    <color name="on_surface_variant">#94A3B8</color>
+    <color name="primary">#3B82F6</color>
+    <color name="primary_variant">#2563EB</color>
+    <color name="secondary">#10B981</color>
+    <color name="shimmer_base">#1E293B</color>
+    <color name="shimmer_highlight">#334155</color>
+    <color name="signal_hold">#F59E0B</color>
+    <color name="surface">#1E293B</color>
+    <color name="surface_variant">#334155</color>
+    <string name="app_name">PortfolioCompass</string>
+    <style name="Theme.PortfolioCompass" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_variant</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:textColorPrimary">@color/on_surface</item>
+        <item name="android:textColorSecondary">@color/on_surface_variant</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.PortfolioCompass.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.PortfolioCompass</item>
+    </style>
+</resources>

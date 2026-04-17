@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/historyFragment">
+
+    <fragment android:id="@+id/historyFragment"
+        android:name="com.portfoliocompass.ui.fragments.HistoryFragment"
+        android:label="History">
+        <action android:id="@+id/action_historyFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/dashboardFragment"
+        android:name="com.portfoliocompass.ui.fragments.DashboardFragment"
+        android:label="Dashboard">
+        <argument android:name="uploadId" app:argType="string" android:defaultValue=""/>
+        <argument android:name="filename" app:argType="string" android:defaultValue=""/>
+    </fragment>
+
+    <fragment android:id="@+id/analyticsFragment"
+        android:name="com.portfoliocompass.ui.fragments.AnalyticsFragment"
+        android:label="Analytics"/>
+
+    <fragment android:id="@+id/insightsFragment"
+        android:name="com.portfoliocompass.ui.fragments.InsightsFragment"
+        android:label="Insights"/>
+
+    <fragment android:id="@+id/comparisonFragment"
+        android:name="com.portfoliocompass.ui.fragments.ComparisonFragment"
+        android:label="Compare"/>
+
+    <fragment android:id="@+id/uploadFragment"
+        android:name="com.portfoliocompass.ui.fragments.UploadFragment"
+        android:label="Upload Portfolio">
+        <action android:id="@+id/action_uploadFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"/>
+    </fragment>
+
+</navigation>

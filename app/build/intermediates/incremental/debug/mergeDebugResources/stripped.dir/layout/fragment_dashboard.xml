@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+
+        <!-- Shimmer loading state -->
+        <com.facebook.shimmer.ShimmerFrameLayout
+            android:id="@+id/shimmerLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="16dp"
+            android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <View android:layout_width="match_parent" android:layout_height="100dp"
+                    android:background="@color/shimmer_base" android:layout_marginBottom="8dp"/>
+                <View android:layout_width="match_parent" android:layout_height="80dp"
+                    android:background="@color/shimmer_base" android:layout_marginBottom="8dp"/>
+                <View android:layout_width="match_parent" android:layout_height="200dp"
+                    android:background="@color/shimmer_base"/>
+            </LinearLayout>
+        </com.facebook.shimmer.ShimmerFrameLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <!-- Error view -->
+                <TextView
+                    android:id="@+id/tvError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/loss_bg"
+                    android:textColor="@color/loss_color"
+                    android:padding="12dp"
+                    android:visibility="gone"
+                    android:layout_marginBottom="8dp"/>
+
+                <!-- Live price bar -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <TextView android:id="@+id/tvDayChange"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:textSize="13sp"/>
+                    <ProgressBar android:id="@+id/ivPriceRefreshIndicator"
+                        style="?android:attr/progressBarStyleSmall"
+                        android:layout_width="20dp" android:layout_height="20dp"
+                        android:visibility="gone"/>
+                    <TextView android:id="@+id/tvPriceRefreshTime"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textSize="11sp" android:textColor="@color/on_surface_variant"
+                        android:layout_marginStart="6dp"/>
+                </LinearLayout>
+
+                <!-- Net Worth Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="16dp" app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/primary"
+                    android:layout_marginBottom="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="20dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="NET WORTH" android:textSize="11sp"
+                            android:textColor="#AAFFFFFF" android:letterSpacing="0.1"/>
+                        <TextView android:id="@+id/tvNetWorth"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="₹0" android:textSize="36sp" android:textStyle="bold"
+                            android:textColor="@android:color/white" android:layout_marginTop="4dp"/>
+                        <TextView android:id="@+id/tvPnl"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="+₹0 (0.00%)" android:textSize="14sp"
+                            android:textColor="#CCFFFFFF" android:layout_marginTop="2dp"/>
+                        <TextView android:id="@+id/tvPnlPct"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0.00% overall"
+                            android:textSize="12sp" android:textColor="#AAFFFFFF"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Stats row: Invested | Equity | MF -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="12dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginEnd="6dp"
+                        app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                        app:cardBackgroundColor="@color/surface">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:padding="12dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="INVESTED" android:textSize="10sp"
+                                android:textColor="@color/on_surface_variant"/>
+                            <TextView android:id="@+id/tvTotalInvested"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="₹0" android:textSize="16sp" android:textStyle="bold"
+                                android:textColor="@color/on_surface" android:layout_marginTop="4dp"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginEnd="6dp"
+                        app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                        app:cardBackgroundColor="@color/surface">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:padding="12dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="EQUITY" android:textSize="10sp"
+                                android:textColor="@color/on_surface_variant"/>
+                            <TextView android:id="@+id/tvEquity"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="₹0" android:textSize="16sp" android:textStyle="bold"
+                                android:textColor="@color/on_surface" android:layout_marginTop="4dp"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                        app:cardBackgroundColor="@color/surface">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:padding="12dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="MUT. FUNDS" android:textSize="10sp"
+                                android:textColor="@color/on_surface_variant"/>
+                            <TextView android:id="@+id/tvMF"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="₹0" android:textSize="16sp" android:textStyle="bold"
+                                android:textColor="@color/on_surface" android:layout_marginTop="4dp"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+
+                <!-- Diversification score -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                    app:cardBackgroundColor="@color/surface" android:layout_marginBottom="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:text="DIVERSIFICATION SCORE"
+                                android:textSize="10sp" android:textColor="@color/on_surface_variant"/>
+                            <TextView android:id="@+id/tvDivScore"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="0/100" android:textSize="16sp" android:textStyle="bold"
+                                android:textColor="@color/primary"/>
+                        </LinearLayout>
+                        <ProgressBar android:id="@+id/progressDivScore"
+                            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                            android:layout_width="match_parent" android:layout_height="8dp"
+                            android:layout_marginTop="8dp" android:max="100"
+                            android:progressTint="@color/primary"
+                            android:progressBackgroundTint="@color/surface_variant"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Top gainers / losers row -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="12dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginEnd="6dp"
+                        app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                        app:cardBackgroundColor="@color/surface">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:padding="12dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="▲ TOP GAINERS" android:textSize="10sp"
+                                android:textColor="@color/gain_color" android:textStyle="bold"/>
+                            <TextView android:id="@+id/tvGainers"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:text="—" android:textSize="12sp"
+                                android:textColor="@color/gain_color" android:layout_marginTop="6dp"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                        app:cardBackgroundColor="@color/surface">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:padding="12dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="▼ TOP LOSERS" android:textSize="10sp"
+                                android:textColor="@color/loss_color" android:textStyle="bold"/>
+                            <TextView android:id="@+id/tvLosers"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:text="—" android:textSize="12sp"
+                                android:textColor="@color/loss_color" android:layout_marginTop="6dp"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+
+                <!-- Risk Alerts -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardRiskAlerts"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="12dp" app:strokeColor="@color/loss_color"
+                    app:strokeWidth="1dp" app:cardBackgroundColor="@color/loss_bg"
+                    android:layout_marginBottom="12dp" android:visibility="gone">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="⚠ RISK ALERTS" android:textSize="11sp"
+                            android:textColor="@color/loss_color" android:textStyle="bold"/>
+                        <TextView android:id="@+id/tvRiskAlerts"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:textSize="12sp" android:textColor="@color/loss_color"
+                            android:layout_marginTop="6dp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Allocation Pie Chart -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                    app:cardBackgroundColor="@color/surface" android:layout_marginBottom="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="ASSET ALLOCATION" android:textSize="11sp"
+                            android:textColor="@color/on_surface_variant" android:textStyle="bold"/>
+                        <com.github.mikephil.charting.charts.PieChart
+                            android:id="@+id/pieChartAllocation"
+                            android:layout_width="match_parent"
+                            android:layout_height="200dp"
+                            android:layout_marginTop="8dp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Stocks section -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                    app:cardBackgroundColor="@color/surface" android:layout_marginBottom="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:text="EQUITY HOLDINGS"
+                                android:textSize="11sp" android:textStyle="bold"
+                                android:textColor="@color/on_surface_variant"/>
+                            <TextView android:id="@+id/tvStocksCount"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textSize="11sp" android:textColor="@color/primary"/>
+                        </LinearLayout>
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvStocks"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false"
+                            android:layout_marginTop="8dp"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- MF section -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                    app:cardBackgroundColor="@color/surface" android:layout_marginBottom="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:text="MUTUAL FUNDS"
+                                android:textSize="11sp" android:textStyle="bold"
+                                android:textColor="@color/on_surface_variant"/>
+                            <TextView android:id="@+id/tvMFCount"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textSize="11sp" android:textColor="@color/primary"/>
+                        </LinearLayout>
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvMFs"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false"
+                            android:layout_marginTop="8dp"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 10-Year Projection -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="12dp" app:cardElevation="2dp"
+                    app:cardBackgroundColor="@color/surface" android:layout_marginBottom="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="10-YEAR PROJECTION" android:textSize="11sp"
+                            android:textStyle="bold" android:textColor="@color/on_surface_variant"/>
+                        <com.github.mikephil.charting.charts.LineChart
+                            android:id="@+id/lineChartProjection"
+                            android:layout_width="match_parent"
+                            android:layout_height="220dp"
+                            android:layout_marginTop="8dp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
