@@ -33,6 +33,7 @@ object NetworkModule {
         .setLenient()
         .create()
 
+
     @Provides
     @Singleton
     fun provideOkHttpClient(): OkHttpClient {
